@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini Snooker</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <h1>Mini Snooker 🎱</h1>
+
+      <div class="hud">
+        <div>Status: <span id="status">Aim &amp; shoot</span></div>
+
+        <div class="btnRow">
+          <button id="mode1Btn" type="button">Mode 1</button>
+          <button id="mode2Btn" type="button">Mode 2</button>
+          <button id="mode3Btn" type="button">Mode 3</button>
+          <button id="resetBtn" type="button">Reset Rack</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="stage">
+      <canvas id="game" width="1400" height="800"></canvas>
+      <div id="hintH">Press <b>H</b> for keyboard controls</div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+
+      <!-- Keyboard controls help (toggle with H) -->
+      <div id="kbHelp" class="kbHelp hidden" role="dialog" aria-modal="false" aria-label="Keyboard controls">
+        <div class="kbHelpCard">
+          <div class="kbHelpHead">
+            <div class="kbHelpTitle">Controls</div>
+            <button id="kbHelpClose" class="kbHelpClose" type="button" aria-label="Close controls">✕</button>
+          </div>
+
+          <div id="kbHelpStatus" class="kbHelpStatus">Keyboard aim: <b>OFF</b></div>
+
+          <ul class="kbHelpList">
+            <li><b>H</b> toggle this panel</li>
+            <li><b>K</b> toggle keyboard aim (mouse still works)</li>
+            <li><b>← / →</b> or <b>A / D</b> rotate aim</li>
+            <li><b>Shift</b> for fine aim</li>
+            <li><b>Space</b> hold to build power, release to shoot</li>
+            <li><b>Mouse</b> drag from cue ball to aim and shoot</li>
+          </ul>
+
+          <div class="kbHelpHint">Tip: press <b>K</b> then use arrows + space for full keyboard control.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./library/p5.min.js"></script>
+  <script src="./library/p5.sound.min.js"></script>
+  <script src="./library/matter.min.js"></script>
+
+  <script src="./game.js"></script>
+  <script>
+    // Single-page mode loader
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      var m = (p.get("mode") || "1").trim();
+      var file = (m === "2") ? "mode2.js" : (m === "3") ? "mode3.js" : "mode1.js";
+      document.write('<script src="./' + file + '"><\/script>');
+    })();
+  </script>
+
+  <script>
+    document.getElementById("mode1Btn").onclick = () => window.location.href = "./index.html?mode=1";
+    document.getElementById("mode2Btn").onclick = () => window.location.href = "./index.html?mode=2";
+    document.getElementById("mode3Btn").onclick = () => window.location.href = "./index.html?mode=3";
+  </script>
+</body>
+</html>
